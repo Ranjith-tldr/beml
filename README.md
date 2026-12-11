@@ -1,6 +1,6 @@
 # StreetQuest: ride every street in BEML Layout
 
-A PWA (no app store needed). Street data comes from OpenStreetMap (Overpass API). The map is Leaflet with CARTO tiles. All progress stays on your phone (localStorage), and you can export a backup file.
+A PWA (no app store needed). Street data comes from OpenStreetMap (Overpass API). The map is Leaflet with OpenStreetMap tiles. All progress stays on your phone (localStorage), and you can export a backup file.
 
 ## Deploy (needs HTTPS, or the phone won't share GPS)
 

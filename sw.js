@@ -1,6 +1,6 @@
 /* StreetQuest service worker: offline app shell + cached map tiles */
-const SHELL = 'sq-shell-v1';
-const TILES = 'sq-tiles-v1';
+const SHELL = 'sq-shell-v2';
+const TILES = 'sq-tiles-v2';
 const MAX_TILES = 3000;
 const SHELL_FILES = [
   './', 'index.html', 'app.js', 'engine.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return; // Overpass POSTs go straight to the network
   const url = new URL(req.url);
 
-  if (url.hostname.endsWith('basemaps.cartocdn.com')) {
+  if (url.hostname === 'tile.openstreetmap.org') {
     // tiles: cache first, refresh in background
     e.respondWith(caches.open(TILES).then(async (c) => {
       const hit = await c.match(req);
